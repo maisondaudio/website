@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison D'a</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="movingLogo"></div>
+<script>
+    let logo = document.getElementById("movingLogo");
+    let x = 0;
+    let y = 0;
+    let speedX = 2;  
+    let speedY = 2; 
+    let logoWidth = 50; 
+    let logoHeight = 50;  
+    let windowWidth = window.innerWidth;  
+    let windowHeight = window.innerHeight; 
+
+    function moveLogo() {
+      x += speedX;
+      y += speedY;
+
+      if (x + logoWidth >= windowWidth || x <= 0) {
+        speedX = -speedX;
+      }
+
+      if (y + logoHeight >= windowHeight || y <= 0) {
+        speedY = -speedY;
+      }
+
+      logo.style.left = x + 'px';
+      logo.style.top = y + 'px';
+
+      requestAnimationFrame(moveLogo);
+    }
+
+    moveLogo();
+  </script>
+    <p>bientôt...</p>
+</body>
+</html>
